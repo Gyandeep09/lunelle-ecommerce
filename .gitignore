@@ -1,0 +1,23 @@
+# ============================================================
+# Lunelle E-Commerce — .gitignore
+# ============================================================
+
+# 🔐 DB credentials — configure your own db_connect.php locally
+# db_connect.php   ← uncomment if you add real credentials
+
+# 📁 User uploaded product images (added via admin)
+image/products/uploads/
+uploads/
+
+# 🖥 OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 🛠 IDE
+.vscode/
+.idea/
+
+# 🪵 Logs
+*.log
+error_log

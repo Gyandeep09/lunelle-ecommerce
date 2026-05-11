@@ -1,3 +1,4 @@
+<?php include 'header.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,26 +13,6 @@
     </head>
 
     <body>
-
-        <section id="header">
-            <a href="#"><img src="image/L_U_N_E_L_L_E-removebg-preview.png" class="logo" alt=""></a>
-
-            <div>
-                <ul id="navbar">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a class="active" href="contact.html">Contact</a></li>
-                    <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
-                    <a href="#" id="close"><i class="far fa-times"></i></a>
-                </ul>
-            </div>
-            <div id="mobile">
-                <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
-                <i id="bar" class="fas fa-outdent"></i>
-            </div>
-        </section>
 
         <section id="page-header" class="about-header">
 
@@ -98,17 +79,6 @@
             </div>
         </section>
 
-        <section id="newsletter" class="section-p1 section-m1">
-            <div class="newstext">
-                <h4>Sign Up for Newsletters</h4>
-                <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
-            </div>
-            <div class="form">
-                <input type="text" placeholder="Your email address">
-                <button class="normal">Sign Up</button>
-            </div>
-        </section>
-
         <footer class="section-p1">
     <div class="col">
         <img class="logo" src="image/L_U_N_E_L_L_E-removebg-preview.png" alt="">
@@ -128,22 +98,29 @@
         </div>
     </div>
 
-    <div class="col">
+     <div class="col">
         <h4>About</h4>
-        <a href="#">About Us</a>
-        <a href="#">Delivery Information</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Contact Us</a>
+        <a href="about.php">About Us</a>
+        <a href="page.php?type=delivery">Delivery Information</a>
+        <a href="page.php?type=privacy">Privacy Policy</a>
+        <a href="page.php?type=terms">Terms & Conditions</a>
+        <a href="contact.php">Contact Us</a>
     </div>
 
     <div class="col">
         <h4>My Account</h4>
-        <a href="#">Sign In</a>
-        <a href="#">View Cart</a>
-        <a href="#">My Wishlist</a>
-        <a href="#">Track My Order</a>
-        <a href="#">Help</a>
+        <?php if(isset($_SESSION['user_id'])): ?>
+            <a href="account.php">Dashboard</a>
+            <a href="cart.php">View Cart</a>
+            <a href="wishlist.php">My Wishlist</a>
+            <a href="track_order.php">Track My Order</a>
+            <a href="help.php">Help</a>
+        <?php else: ?>
+            <a href="login.php">Sign In</a>
+            <a href="cart.php">View Cart</a>
+            <a href="login.php">My Wishlist</a> <a href="track_order.php">Track My Order</a>
+            <a href="page.php?type=help">Help</a>
+        <?php endif; ?>
     </div>
 
     <div class="col install">
